@@ -116,7 +116,7 @@ Designed for serverless environments. Devices on the same local network autonomo
 
 HSYNC works well in these environments:
 
-* **Corporate networks:** it speaks standard HTTP — the server listens on **9753** by default and is exposed on 443 by a reverse proxy (or directly with `--port 443`) — so it passes through existing firewalls, proxies, and deep packet inspection.
+* **Corporate networks:** it speaks standard HTTP — the server listens on **9753** by default (loopback unless a routable address is bound) and is exposed on 443 by a reverse proxy, or directly by binding the network interface with TLS (`--host 0.0.0.0 --ssl`) — so it passes through existing firewalls, proxies, and deep packet inspection.
 * **Cloud infrastructure:** compatible with the usual building blocks — load balancers, web application firewalls (WAFs), and reverse proxies.
 * **Restricted environments:** runs where SSH or VPN access is not allowed.
 * **Real-time workflows:** pushes changes as they happen over WebSockets, instead of polling for them.
