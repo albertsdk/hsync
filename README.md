@@ -32,7 +32,7 @@ Everything HSYNC does (synchronization, transfers, and events) travels over stan
 * **Share and exchange files** — a synced folder works as a shared drop box: drop a file in on one machine (or let a colleague do it) and it lands on the others.
 * **Publish a read-only copy** — distribute a mirror that other devices only download from and never write back to.
 * **Sync without a server** — a few devices on the same network discover each other automatically and transfer directly, peer-to-peer, with no infrastructure to run.
-* **Connect devices on different networks** — if a group is spread across networks and you do not want a central server, an optional self-hosted rendezvous node ([HSYNC Rendezvous](https://github.com/albertsdk/hsync-rendezvous)) lets the devices find each other; the file data keeps flowing directly between them.
+* **Connect devices on different networks** — if a group is spread across networks and you do not want a central server, an optional self-hosted rendezvous node ([HSYNC Rendezvous](https://github.com/albertsdk/hsync-rendezvous)) lets the devices find each other; the file data flows directly between peers, falling back to the node's opaque TLS relay only when no direct path exists.
 * **Automate** — run one-shot syncs from cron, systemd timers, or CI pipelines with a documented exit code for scripting, or keep a long-running daemon that reacts to changes in real time.
 * **Scale it up** — start with one folder, then add buckets, isolated groups with shared keys, ignore patterns, bandwidth limits, and per-device sync directions as your setup grows.
 
@@ -74,7 +74,7 @@ flowchart LR
 
 ```
 
-Designed for serverless environments. Devices on the same local network autonomously discover one another over mDNS and perform direct synchronization over HTTP, peer-to-peer: the file data never passes through another machine, and there is nothing to install or administer beyond the devices themselves. If the group is spread across networks, the devices can use an optional self-hosted [HSYNC Rendezvous](https://github.com/albertsdk/hsync-rendezvous) (`rdv/1` over QUIC/UDP or TLS/TCP same 443 port) to discover each other — a stateless, no-log service that never sees your files. Only rendezvous leaves the local network: the synchronization data plane stays direct peer-to-peer over HTTPS/WSS.
+Designed for serverless environments. Devices on the same local network autonomously discover one another over mDNS and perform direct synchronization over HTTP, peer-to-peer: the file data never passes through another machine, and there is nothing to install or administer beyond the devices themselves. If the group is spread across networks, the devices can use an optional self-hosted [HSYNC Rendezvous](https://github.com/albertsdk/hsync-rendezvous) (`rdv/1` over QUIC/UDP or TLS/TCP same 443 port) to discover each other — a stateless, no-log service that never sees your files. Only rendezvous leaves the local network: the synchronization data plane stays peer-to-peer over HTTPS/WSS, falling back to the node's opaque TLS relay only for peers that no direct path can reach.
 
 **Choose it when:** a handful of devices share one network, you want the highest local throughput, or you prefer to run no server at all.
 
