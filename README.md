@@ -115,6 +115,10 @@ The **HSYNC Client** is the core synchronization engine. Desktop and Android app
 
 Prefer a graphical interface? HSYNC Desktop lets you control everything without using the command line.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/albertsdk/hsync-desktop/main/docs/assets/hsync-desktop-gui.png" alt="HSYNC Desktop main window: file transfer panel with per-file progress, status bar and live log" width="720">
+</p>
+
 [Download HSYNC Desktop](https://github.com/albertsdk/hsync-desktop/releases/latest) · [Desktop documentation](https://github.com/albertsdk/hsync-desktop/tree/main/docs)
 
 ### See P2P synchronization in action
