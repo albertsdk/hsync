@@ -1,12 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hsync-logo-horizontal.svg" alt="HSYNC logo" width="320">
-</p>
-
-<h1 align="center">HSYNC — Open-source file synchronization</h1>
-
-<p align="center">
-  <strong>Sync folders between your computers, servers, and NAS — without a cloud account.</strong><br>
-  Self-hosted. Peer-to-peer or through your own server. Plain files on disk.
+  <img src="docs/assets/hsync-social-preview.png" alt="HSYNC — Self-hosted, real-time file sync. Peer-to-peer or through your own server. Plain files on disk. No cloud account. Windows, macOS, Linux, Raspberry Pi, NAS. Screenshot of the HSYNC Desktop main window.">
 </p>
 
 <p align="center">
@@ -17,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/albertsdk/hsync-desktop/releases"><img src="https://img.shields.io/github/v/release/albertsdk/hsync-desktop" alt="Latest Desktop release"></a>
+  <a href="https://github.com/albertsdk/hsync-desktop/releases"><img src="https://img.shields.io/github/v/release/albertsdk/hsync-desktop?label=desktop" alt="Latest Desktop release"></a>
+  <a href="https://github.com/albertsdk/hsync-client/releases"><img src="https://img.shields.io/github/v/release/albertsdk/hsync-client?label=cli" alt="Latest CLI release"></a>
   <a href="https://github.com/albertsdk/hsync/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-brightgreen.svg" alt="BSD 3-Clause License"></a>
-  <a href="https://github.com/albertsdk/hsync-desktop/tree/main"><img src="https://img.shields.io/badge/Platform-Linux_|_macOS_|_Windows_|_NAS-lightgrey.svg" alt="Platform"></a>
 </p>
 
 ---
@@ -28,8 +21,7 @@
 HSYNC Desktop on your computers, or the `hsync` command-line client on a server,
 NAS, or automation host. Choose **peer-to-peer** for devices on the same network,
 or run **HSYNC Server** when you want a central copy and devices that are not
-online together. There is no vendor account and no telemetry, and your files stay
-in their normal format.
+online together.
 
 > [!TIP]
 > **Try it with a test folder first.** HSYNC propagates additions, edits, renames,
@@ -48,19 +40,17 @@ in their normal format.
 
 ## Desktop: the easiest way to start
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/albertsdk/hsync-desktop/main/docs/assets/hsync-desktop-gui.png" alt="HSYNC Desktop main window: file transfer panel with per-file progress, status bar and live log" width="720">
-</p>
-
 HSYNC Desktop wraps the same engine in a guided interface:
 
 - Guided setup for a local folder, a shared password, or a server connection.
-- A **preview before applying** changes, with per-file progress and a live log.
-- Multiple shares, conflict handling, a trash browser, and a system tray.
+- Per-file progress, a live log, and desktop notifications.
+- Multiple shares and system tray integration.
 - 11 languages, light and dark themes.
 
-Every package bundles the matching `hsync` engine, so you do not install Python
-or the CLI separately.
+Packages are available for **Windows** (installer), **macOS** (Intel and Apple
+Silicon), and **Linux** (`.deb`, `.rpm`, and Snap for amd64 and arm64; AppImage
+for x86_64). Every package bundles the matching `hsync` engine, so you do not
+install Python or the CLI separately.
 
 [Download HSYNC Desktop](https://github.com/albertsdk/hsync-desktop/releases/latest) ·
 [First sync guide](https://github.com/albertsdk/hsync-desktop/blob/main/docs/first-sync.md) ·
@@ -105,17 +95,20 @@ hardware you control.
 [p2p guide](https://github.com/albertsdk/hsync-client/blob/main/docs/p2p-mode.md) ·
 [Server Mode guide](https://github.com/albertsdk/hsync-client/blob/main/docs/server-mode.md)
 
-## Why HSYNC?
+## What makes HSYNC different
 
-- **Your infrastructure, your rules.** No vendor account, no tracking, no
-  third-party service holding your files. Run a central hub yourself, or keep no
-  central copy at all.
-- **Real-time over standard HTTPS.** Changes propagate as they happen, and the
-  transport is ordinary HTTPS/WSS rather than a custom protocol or a VPN.
-- **Plain files on disk.** HSYNC does not wrap your data in a proprietary
-  container: browse it, back it up, and use your usual tools.
-- **One engine, several interfaces.** The same protocol connects the Desktop app,
-  the CLI, NAS packages, and — in development — Android.
+| | Feature | What it means for you |
+| --- | --- | --- |
+| 🔍 | **Preview before applying** | See what will be uploaded, downloaded, deleted, or renamed before anything changes — in the Desktop app or with a CLI dry run. |
+| 🛡️ | **Mass-deletion guard** | A cycle that would delete too many files pauses those deletions. A folder that suddenly looks empty, such as an unmounted drive, stops the sync until you confirm. |
+| ♻️ | **Deletions you can undo** | Files removed by a sync move to a local trash and can be restored, one by one or all at once. |
+| ⚖️ | **No silent overwrites** | Changes are merged causally. When two devices edit the same file, the losing version is kept as a conflict copy. |
+| 🗄️ | **Backup and mirror modes** | Upload-only, download-only, and a *keep* policy that never deletes on the destination turn HSYNC into an additive backup or a read-only mirror. |
+| 🔀 | **p2p or your own server** | One engine, two topologies: peers found on the LAN or through a self-hosted Rendezvous with an encrypted relay, or a central server with accounts and per-bucket roles. |
+| ⏱️ | **Built for automation** | `--once` runs with documented exit codes for cron, systemd timers, and CI, plus bandwidth limits and `.hsyncignore` rules. |
+| 📂 | **Plain files, no account** | No vendor account, no telemetry. Files stay as normal files on your disks — browse them and back them up with your usual tools. |
+| 🌐 | **Standard transport** | HTTPS/WSS for sync; the optional Rendezvous uses port 443 (QUIC or TLS). No VPN required. |
+| 💻 | **Runs where your data is** | Windows, macOS, Linux, Raspberry Pi, and a native package for WD My Cloud OS5 NAS. |
 
 ## Project ecosystem
 
@@ -127,7 +120,7 @@ hardware you control.
 | [HSYNC Rendezvous](https://github.com/albertsdk/hsync-rendezvous) | Optional peer discovery and relay across networks (`rdv/1`; no peer-data log; RAM-only routing) | Stable |
 | [HSYNC Common](https://github.com/albertsdk/hsync-common) | Shared library, data models, and versioned protocol | Stable |
 | [HSYNC WD My Cloud OS5](https://github.com/albertsdk/hsync-wd-os5) | NAS package and web UI for WD My Cloud OS5 | Stable |
-| [HSYNC Android](https://github.com/albertsdk/hsync-android) | Android application | In development |
+| HSYNC Android | Android application (repository not yet public) | In development |
 
 ## Documentation
 
@@ -155,26 +148,17 @@ Please do not report security vulnerabilities in public issues. Use the private
 [GitHub security advisory page](https://github.com/albertsdk/hsync/security/advisories/new)
 and review [SECURITY.md](SECURITY.md).
 
-## 🙋‍♂️ A note from the maintainer
+## A note from the maintainer
 
-This project was born out of the need for a system capable of replicating the
-contents of a folder from a PC or Android device to a NAS, primarily for backup
-purposes. Several solutions were already available, but I couldn't find one that
-met all my requirements. This led to the somewhat questionable decision to
-develop one from scratch, while also providing an opportunity to gain a deeper
-understanding of programming languages, algorithms, frameworks, and related
-technologies.
+HSYNC started from a personal need: replicating a folder from a PC or an Android
+device to a NAS, mainly for backup. None of the tools I tried met all my
+requirements, so I built one, and used it to learn the languages, algorithms,
+and frameworks involved along the way. What began as a hobby has grown into a
+complete ecosystem under continuous development.
 
-Originally conceived as a hobby project, HSYNC has been under continuous
-development ever since. I believe it has now evolved to the point where its
-capabilities are comparable to those of commercial solutions, while also offering
-some distinctive features. As a result, it may also be suitable for deployment in
-certain production environments.
-
-HSYNC is a passion project that I primarily develop and maintain in my spare
-time. Please keep this in mind when interacting with the project: we're all doing
-our best to build something great together, but this is not a paid, full-time job
-for any of us.
+HSYNC is developed in spare time. Please keep that in mind when you open an
+issue or a pull request: we are all doing our best to build something useful
+together.
 
 ## License & disclaimer
 
@@ -186,12 +170,5 @@ The HSYNC ecosystem is released under the [BSD 3-Clause License](LICENSE).
 > with non-critical data first and always maintain verified, independent backups.
 
 This disclaimer supplements, and does not replace, the warranty disclaimer and
-limitation of liability provisions of the [BSD 3-Clause License](LICENSE), which
-govern this software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN
-AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+limitation of liability of the [BSD 3-Clause License](LICENSE): the software is
+provided "as is", without warranty of any kind.
