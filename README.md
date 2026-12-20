@@ -2,7 +2,7 @@
   <img src="docs/assets/hsync-logo-horizontal.svg" alt="HSYNC logo" width="320">
 </p>
 
-<h1 align="center">HSYNC — Open-source file synchronization</h1>
+<h1 align="center">HSYNC — Self-hosted, real-time file sync</h1>
 
 <p align="center">
   <strong>Sync folders between your computers, servers, and NAS — without a cloud account.</strong><br>
@@ -161,26 +161,17 @@ Please do not report security vulnerabilities in public issues. Use the private
 [GitHub security advisory page](https://github.com/albertsdk/hsync/security/advisories/new)
 and review [SECURITY.md](SECURITY.md).
 
-## 🙋‍♂️ A note from the maintainer
+## A note from the maintainer
 
-This project was born out of the need for a system capable of replicating the
-contents of a folder from a PC or Android device to a NAS, primarily for backup
-purposes. Several solutions were already available, but I couldn't find one that
-met all my requirements. This led to the somewhat questionable decision to
-develop one from scratch, while also providing an opportunity to gain a deeper
-understanding of programming languages, algorithms, frameworks, and related
-technologies.
+HSYNC started from a personal need: replicating a folder from a PC or an Android
+device to a NAS, mainly for backup. None of the tools I tried met all my
+requirements, so I built one, and used it to learn the languages, algorithms,
+and frameworks involved along the way. What began as a hobby has grown into a
+complete ecosystem under continuous development.
 
-Originally conceived as a hobby project, HSYNC has been under continuous
-development ever since. I believe it has now evolved to the point where its
-capabilities are comparable to those of commercial solutions, while also offering
-some distinctive features. As a result, it may also be suitable for deployment in
-certain production environments.
-
-HSYNC is a passion project that I primarily develop and maintain in my spare
-time. Please keep this in mind when interacting with the project: we're all doing
-our best to build something great together, but this is not a paid, full-time job
-for any of us.
+HSYNC is developed in spare time. Please keep that in mind when you open an
+issue or a pull request: we are all doing our best to build something useful
+together.
 
 ## License & disclaimer
 
@@ -192,12 +183,5 @@ The HSYNC ecosystem is released under the [BSD 3-Clause License](LICENSE).
 > with non-critical data first and always maintain verified, independent backups.
 
 This disclaimer supplements, and does not replace, the warranty disclaimer and
-limitation of liability provisions of the [BSD 3-Clause License](LICENSE), which
-govern this software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN
-AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+limitation of liability of the [BSD 3-Clause License](LICENSE): the software is
+provided "as is", without warranty of any kind.
