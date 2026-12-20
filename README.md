@@ -1,12 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hsync-logo-horizontal.svg" alt="HSYNC logo" width="320">
-</p>
-
-<h1 align="center">HSYNC — Self-hosted, real-time file sync</h1>
-
-<p align="center">
-  <strong>Sync folders between your computers, servers, and NAS — without a cloud account.</strong><br>
-  Self-hosted. Peer-to-peer or through your own server. Plain files on disk.
+  <img src="docs/assets/hsync-social-preview.png" alt="HSYNC — Self-hosted, real-time file sync. Peer-to-peer or through your own server. Plain files on disk. No cloud account. Windows, macOS, Linux, Raspberry Pi, NAS. Screenshot of the HSYNC Desktop main window.">
 </p>
 
 <p align="center">
@@ -20,7 +13,6 @@
   <a href="https://github.com/albertsdk/hsync-desktop/releases"><img src="https://img.shields.io/github/v/release/albertsdk/hsync-desktop?label=desktop" alt="Latest Desktop release"></a>
   <a href="https://github.com/albertsdk/hsync-client/releases"><img src="https://img.shields.io/github/v/release/albertsdk/hsync-client?label=cli" alt="Latest CLI release"></a>
   <a href="https://github.com/albertsdk/hsync/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-brightgreen.svg" alt="BSD 3-Clause License"></a>
-  <a href="https://github.com/albertsdk/hsync-desktop/tree/main"><img src="https://img.shields.io/badge/Platform-Windows_|_macOS_|_Linux_|_Raspberry_Pi_|_WD_NAS-lightgrey.svg" alt="Platforms: Windows, macOS, Linux, Raspberry Pi, WD My Cloud NAS"></a>
 </p>
 
 ---
@@ -29,8 +21,7 @@
 HSYNC Desktop on your computers, or the `hsync` command-line client on a server,
 NAS, or automation host. Choose **peer-to-peer** for devices on the same network,
 or run **HSYNC Server** when you want a central copy and devices that are not
-online together. There is no vendor account and no telemetry, and your files stay
-in their normal format.
+online together.
 
 > [!TIP]
 > **Try it with a test folder first.** HSYNC propagates additions, edits, renames,
@@ -49,15 +40,11 @@ in their normal format.
 
 ## Desktop: the easiest way to start
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/albertsdk/hsync-desktop/main/docs/assets/hsync-desktop-gui.png" alt="HSYNC Desktop main window: file transfer panel with per-file progress, status bar and live log" width="720">
-</p>
-
 HSYNC Desktop wraps the same engine in a guided interface:
 
 - Guided setup for a local folder, a shared password, or a server connection.
-- A **preview before applying** changes, with per-file progress and a live log.
-- Multiple shares, conflict handling, a trash browser, and a system tray.
+- Per-file progress, a live log, and desktop notifications.
+- Multiple shares and system tray integration.
 - 11 languages, light and dark themes.
 
 Packages are available for **Windows** (installer), **macOS** (Intel and Apple
