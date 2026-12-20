@@ -12,7 +12,7 @@ each with its own repository, setup instructions, and contribution workflow.
 | **HSYNC Client** | [hsync-client](https://github.com/albertsdk/hsync-client) | CLI client (Server Mode + P2P) |
 | **HSYNC Rendezvous** | [hsync-rendezvous](https://github.com/albertsdk/hsync-rendezvous) | Optional Internet rendezvous node for P2P topologies (`rdv/1`) |
 | **HSYNC Desktop** | [hsync-desktop](https://github.com/albertsdk/hsync-desktop) | Desktop GUI (Qt 6) |
-| **HSYNC Android** | [hsync-android](https://github.com/albertsdk/hsync-android) | Android client app |
+| **HSYNC Android** | Not yet public | Android client app (in development) |
 | **HSYNC WD OS5** | [hsync-wd-os5](https://github.com/albertsdk/hsync-wd-os5) | Packaging repo: WD My Cloud OS5 `.bin` and NAS web UI (versioned with the client) |
 
 Each repository contains its own `CONTRIBUTING.md` with:

@@ -17,9 +17,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/albertsdk/hsync-desktop/releases"><img src="https://img.shields.io/github/v/release/albertsdk/hsync-desktop" alt="Latest Desktop release"></a>
+  <a href="https://github.com/albertsdk/hsync-desktop/releases"><img src="https://img.shields.io/github/v/release/albertsdk/hsync-desktop?label=desktop" alt="Latest Desktop release"></a>
+  <a href="https://github.com/albertsdk/hsync-client/releases"><img src="https://img.shields.io/github/v/release/albertsdk/hsync-client?label=cli" alt="Latest CLI release"></a>
   <a href="https://github.com/albertsdk/hsync/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-brightgreen.svg" alt="BSD 3-Clause License"></a>
-  <a href="https://github.com/albertsdk/hsync-desktop/tree/main"><img src="https://img.shields.io/badge/Platform-Linux_|_macOS_|_Windows_|_NAS-lightgrey.svg" alt="Platform"></a>
+  <a href="https://github.com/albertsdk/hsync-desktop/tree/main"><img src="https://img.shields.io/badge/Platform-Windows_|_macOS_|_Linux_|_Raspberry_Pi_|_WD_NAS-lightgrey.svg" alt="Platforms: Windows, macOS, Linux, Raspberry Pi, WD My Cloud NAS"></a>
 </p>
 
 ---
@@ -59,8 +60,10 @@ HSYNC Desktop wraps the same engine in a guided interface:
 - Multiple shares, conflict handling, a trash browser, and a system tray.
 - 11 languages, light and dark themes.
 
-Every package bundles the matching `hsync` engine, so you do not install Python
-or the CLI separately.
+Packages are available for **Windows** (installer), **macOS** (Intel and Apple
+Silicon), and **Linux** (`.deb`, `.rpm`, and Snap for amd64 and arm64; AppImage
+for x86_64). Every package bundles the matching `hsync` engine, so you do not
+install Python or the CLI separately.
 
 [Download HSYNC Desktop](https://github.com/albertsdk/hsync-desktop/releases/latest) ·
 [First sync guide](https://github.com/albertsdk/hsync-desktop/blob/main/docs/first-sync.md) ·
@@ -105,17 +108,20 @@ hardware you control.
 [p2p guide](https://github.com/albertsdk/hsync-client/blob/main/docs/p2p-mode.md) ·
 [Server Mode guide](https://github.com/albertsdk/hsync-client/blob/main/docs/server-mode.md)
 
-## Why HSYNC?
+## What makes HSYNC different
 
-- **Your infrastructure, your rules.** No vendor account, no tracking, no
-  third-party service holding your files. Run a central hub yourself, or keep no
-  central copy at all.
-- **Real-time over standard HTTPS.** Changes propagate as they happen, and the
-  transport is ordinary HTTPS/WSS rather than a custom protocol or a VPN.
-- **Plain files on disk.** HSYNC does not wrap your data in a proprietary
-  container: browse it, back it up, and use your usual tools.
-- **One engine, several interfaces.** The same protocol connects the Desktop app,
-  the CLI, NAS packages, and — in development — Android.
+| | Feature | What it means for you |
+| --- | --- | --- |
+| 🔍 | **Preview before applying** | See what will be uploaded, downloaded, deleted, or renamed before anything changes — in the Desktop app or with a CLI dry run. |
+| 🛡️ | **Mass-deletion guard** | A cycle that would delete too many files pauses those deletions. A folder that suddenly looks empty, such as an unmounted drive, stops the sync until you confirm. |
+| ♻️ | **Deletions you can undo** | Files removed by a sync move to a local trash and can be restored, one by one or all at once. |
+| ⚖️ | **No silent overwrites** | Changes are merged causally. When two devices edit the same file, the losing version is kept as a conflict copy. |
+| 🗄️ | **Backup and mirror modes** | Upload-only, download-only, and a *keep* policy that never deletes on the destination turn HSYNC into an additive backup or a read-only mirror. |
+| 🔀 | **p2p or your own server** | One engine, two topologies: peers found on the LAN or through a self-hosted Rendezvous with an encrypted relay, or a central server with accounts and per-bucket roles. |
+| ⏱️ | **Built for automation** | `--once` runs with documented exit codes for cron, systemd timers, and CI, plus bandwidth limits and `.hsyncignore` rules. |
+| 📂 | **Plain files, no account** | No vendor account, no telemetry. Files stay as normal files on your disks — browse them and back them up with your usual tools. |
+| 🌐 | **Standard transport** | HTTPS/WSS for sync; the optional Rendezvous uses port 443 (QUIC or TLS). No VPN required. |
+| 💻 | **Runs where your data is** | Windows, macOS, Linux, Raspberry Pi, and a native package for WD My Cloud OS5 NAS. |
 
 ## Project ecosystem
 
@@ -127,7 +133,7 @@ hardware you control.
 | [HSYNC Rendezvous](https://github.com/albertsdk/hsync-rendezvous) | Optional peer discovery and relay across networks (`rdv/1`; no peer-data log; RAM-only routing) | Stable |
 | [HSYNC Common](https://github.com/albertsdk/hsync-common) | Shared library, data models, and versioned protocol | Stable |
 | [HSYNC WD My Cloud OS5](https://github.com/albertsdk/hsync-wd-os5) | NAS package and web UI for WD My Cloud OS5 | Stable |
-| [HSYNC Android](https://github.com/albertsdk/hsync-android) | Android application | In development |
+| HSYNC Android | Android application (repository not yet public) | In development |
 
 ## Documentation
 
