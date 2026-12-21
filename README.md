@@ -40,43 +40,29 @@ online together.
 
 ## Desktop: the easiest way to start
 
-HSYNC Desktop wraps the same engine in a guided interface:
-
-- Guided setup for a local folder, a shared password, or a server connection.
-- Per-file progress, a live log, and desktop notifications.
-- Multiple shares and system tray integration.
-- 11 languages, light and dark themes.
+HSYNC Desktop has a guided setup, per-file progress, a live log, system tray
+integration, multiple shares, 11 languages, and light and dark themes.
 
 Packages are available for **Windows** (installer), **macOS** (Intel and Apple
-Silicon), and **Linux** (`.deb`, `.rpm`, and Snap for amd64 and arm64; AppImage
-for x86_64). Every package bundles the matching `hsync` engine, so you do not
-install Python or the CLI separately.
+silicon), and **Linux** (`.deb`, `.rpm`, AppImage, Snap, or a standalone binary).
+Every package bundles the `hsync` engine, so you do not install Python or the
+CLI separately. Desktop connects to an HSYNC Server but does not host one.
 
 [Download HSYNC Desktop](https://github.com/albertsdk/hsync-desktop/releases/latest) ·
 [First sync guide](https://github.com/albertsdk/hsync-desktop/blob/main/docs/first-sync.md) ·
 [Desktop documentation](https://github.com/albertsdk/hsync-desktop/tree/main/docs)
 
-> HSYNC Desktop can connect to an HSYNC Server in Server Mode. It is the
-> client-side application and does not host the server itself.
-
 ## Command line: servers, NAS, automation
 
-The `hsync` command is a single self-contained binary — no Python runtime is
-required on the target. Use it for:
-
-- **Continuous sync** of a server or NAS folder, reacting to changes as they
-  happen.
-- **`--once` runs** from cron, systemd timers, or CI, with a documented exit code.
-- **One-way backups and read-only mirrors**, with deletion policies that protect
-  the destination.
-- **Scripted or headless deployments** where a graphical app is not available.
+The `hsync` command is a single self-contained binary; no Python runtime is
+required. Use it for continuous sync, `--once` runs from cron, systemd timers,
+or CI (with documented exit codes), one-way backups and read-only mirrors, and
+headless deployments.
 
 [Install HSYNC Client](https://github.com/albertsdk/hsync-client/blob/main/docs/installation.md) ·
 [Try P2P with two terminals](https://github.com/albertsdk/hsync-client/blob/main/docs/getting-started-p2p.md) ·
-[Examples](https://github.com/albertsdk/hsync-client/blob/main/docs/examples.md)
-
-**See it work:** [watch the short P2P demo](https://github.com/albertsdk/hsync-client/blob/main/README.md#see-it-work) —
-two peers discover each other on the LAN and transfer a file directly.
+[Examples](https://github.com/albertsdk/hsync-client/blob/main/docs/examples.md) ·
+[Short p2p demo](https://github.com/albertsdk/hsync-client/blob/main/README.md#see-it-work)
 
 ## Two ways to connect
 
@@ -88,8 +74,7 @@ two peers discover each other on the LAN and transfer a file directly.
 | **Files live on** | Your devices | Your server, as plain directories |
 
 Start with **p2p** to try HSYNC with two computers on one network. Move to
-**Server Mode** when you need a hub that is always reachable or a central copy on
-hardware you control.
+**Server Mode** when you need an always-reachable hub or a central copy.
 
 [Choose a mode](https://github.com/albertsdk/hsync-client/blob/main/docs/sync-modes.md) ·
 [p2p guide](https://github.com/albertsdk/hsync-client/blob/main/docs/p2p-mode.md) ·
@@ -97,18 +82,27 @@ hardware you control.
 
 ## What makes HSYNC different
 
-| | Feature | What it means for you |
-| --- | --- | --- |
-| 🔍 | **Preview before applying** | See what will be uploaded, downloaded, deleted, or renamed before anything changes — in the Desktop app or with a CLI dry run. |
-| 🛡️ | **Mass-deletion guard** | A cycle that would delete too many files pauses those deletions. A folder that suddenly looks empty, such as an unmounted drive, stops the sync until you confirm. |
-| ♻️ | **Deletions you can undo** | Files removed by a sync move to a local trash and can be restored, one by one or all at once. |
-| ⚖️ | **No silent overwrites** | Changes are merged causally. When two devices edit the same file, the losing version is kept as a conflict copy. |
-| 🗄️ | **Backup and mirror modes** | Upload-only, download-only, and a *keep* policy that never deletes on the destination turn HSYNC into an additive backup or a read-only mirror. |
-| 🔀 | **p2p or your own server** | One engine, two topologies: peers found on the LAN or through a self-hosted Rendezvous with an encrypted relay, or a central server with accounts and per-bucket roles. |
-| ⏱️ | **Built for automation** | `--once` runs with documented exit codes for cron, systemd timers, and CI, plus bandwidth limits and `.hsyncignore` rules. |
-| 📂 | **Plain files, no account** | No vendor account, no telemetry. Files stay as normal files on your disks — browse them and back them up with your usual tools. |
-| 🌐 | **Standard transport** | HTTPS/WSS for sync; the optional Rendezvous uses port 443 (QUIC or TLS). No VPN required. |
-| 💻 | **Runs where your data is** | Windows, macOS, Linux, Raspberry Pi, and a native package for WD My Cloud OS5 NAS. |
+- 🔍 **Preview before applying.** See what will be uploaded, downloaded, deleted,
+  or renamed first, in Desktop or with a CLI dry run.
+- 🛡️ **Mass-deletion guard.** A cycle that would delete too many files pauses
+  those deletions; a folder that suddenly looks empty (an unmounted drive) stops
+  the sync until you confirm.
+- ♻️ **Deletions you can undo.** Files removed by a sync go to a local trash and
+  can be restored.
+- ⚖️ **No silent overwrites.** When two devices edit the same file, the losing
+  version is kept as a conflict copy.
+- 🗄️ **Backup and mirror modes.** Upload-only, download-only, and a *keep*
+  policy that never deletes on the destination.
+- 🔀 **p2p or your own server.** Peers found on the LAN or through a
+  self-hosted Rendezvous with an encrypted relay, or a central server with
+  accounts and per-bucket roles.
+- ⏱️ **Built for automation.** `--once` runs, bandwidth limits, and
+  `.hsyncignore` rules.
+- 📂 **Plain files, no account.** No vendor account and no telemetry.
+- 🌐 **Standard transport.** HTTPS/WSS for sync; the optional Rendezvous uses
+  port 443 (QUIC or TLS). No VPN required.
+- 💻 **Runs where your data is.** Windows, macOS, Linux, Raspberry Pi, and WD My
+  Cloud OS5 NAS.
 
 ## Project ecosystem
 
@@ -117,7 +111,7 @@ hardware you control.
 | [HSYNC Desktop](https://github.com/albertsdk/hsync-desktop) | Graphical desktop application | Stable |
 | [HSYNC Client](https://github.com/albertsdk/hsync-client) | `hsync` command-line client and sync engine | Stable |
 | [HSYNC Server](https://github.com/albertsdk/hsync-server) | Optional central hub: buckets, REST API, WebSocket events | Stable |
-| [HSYNC Rendezvous](https://github.com/albertsdk/hsync-rendezvous) | Optional peer discovery and relay across networks (`rdv/1`; no peer-data log; RAM-only routing) | Stable |
+| [HSYNC Rendezvous](https://github.com/albertsdk/hsync-rendezvous) | Optional peer discovery and relay across networks | Stable |
 | [HSYNC Common](https://github.com/albertsdk/hsync-common) | Shared library, data models, and versioned protocol | Stable |
 | [HSYNC WD My Cloud OS5](https://github.com/albertsdk/hsync-wd-os5) | NAS package and web UI for WD My Cloud OS5 | Stable |
 | HSYNC Android | Android application (repository not yet public) | In development |
@@ -138,15 +132,13 @@ hardware you control.
 
 ## Contributing & security
 
-Contributions, bug reports, documentation improvements, and feature requests are
-welcome. Read the [Contributing guide](CONTRIBUTING.md) and
-[Code of Conduct](CODE_OF_CONDUCT.md); the people behind the project are listed
-in [CONTRIBUTORS.md](CONTRIBUTORS.md). If HSYNC is useful to you, consider
-**starring this repository** to help others discover it.
+Contributions, bug reports, and feature requests are welcome. Read the
+[Contributing guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md);
+the people behind the project are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
-Please do not report security vulnerabilities in public issues. Use the private
+Do not report security vulnerabilities in public issues. Use the private
 [GitHub security advisory page](https://github.com/albertsdk/hsync/security/advisories/new)
-and review [SECURITY.md](SECURITY.md).
+and see [SECURITY.md](SECURITY.md).
 
 ## A note from the maintainer
 
@@ -157,8 +149,7 @@ and frameworks involved along the way. What began as a hobby has grown into a
 complete ecosystem under continuous development.
 
 HSYNC is developed in spare time. Please keep that in mind when you open an
-issue or a pull request: we are all doing our best to build something useful
-together.
+issue or a pull request.
 
 ## License & disclaimer
 
