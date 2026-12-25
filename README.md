@@ -82,6 +82,11 @@ Start with **p2p** to try HSYNC with two computers on one network. Move to
 
 ## What makes HSYNC different
 
+- 🎬 **Large files start before they are finished.** With early transfer, a
+  recording or a long export is copied while it is still being written, and
+  appears on the other devices only when complete. Off by default: enable it on
+  every device that should
+  [send or receive early](https://github.com/albertsdk/hsync-client/blob/main/docs/configuration.md#early-transfer-of-large-files).
 - 🔍 **Preview before applying.** See what will be uploaded, downloaded, deleted,
   or renamed first, in Desktop or with a CLI dry run.
 - 🛡️ **Mass-deletion guard.** A cycle that would delete too many files pauses
@@ -96,6 +101,12 @@ Start with **p2p** to try HSYNC with two computers on one network. Move to
 - 🔀 **p2p or your own server.** Peers found on the LAN or through a
   self-hosted Rendezvous with an encrypted relay, or a central server with
   accounts and per-bucket roles.
+- 🧩 **Less load on one device, only the changes.** In p2p a file can come from
+  any device that already has it, not only from the coordinating one, and a large
+  file that changed sends only its changed parts.
+- 🔗 **Temporary sharing.** From Desktop, share a folder for one session with an
+  invite, without setting up a permanent sync. See
+  [Share a folder temporarily](https://github.com/albertsdk/hsync-desktop/blob/main/docs/temporary-sharing.md).
 - ⏱️ **Built for automation.** `--once` runs, bandwidth limits, and
   `.hsyncignore` rules.
 - 📂 **Plain files, no account.** No vendor account and no telemetry.
